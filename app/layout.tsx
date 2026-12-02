@@ -3,8 +3,25 @@ import "./globals.css";
 import { NavBar } from "./components/NavBar";
 
 export const metadata: Metadata = {
-  title: "NextBites - Discover & Cook Delicious Recipes",
-  description: "Browse delicious recipes in a responsive grid powered by Next.js and TypeScript.",
+  title: {
+    default: "NextBites - Discover & Cook Delicious Recipes",
+    template: "%s | NextBites",
+  },
+  description:
+    "Browse handcrafted recipes, filter by cuisine, and cook with step-by-step instructions powered by Next.js and TypeScript.",
+  openGraph: {
+    title: "NextBites - Discover & Cook Delicious Recipes",
+    description:
+      "Browse handcrafted recipes, filter by cuisine, and cook with step-by-step instructions.",
+    type: "website",
+    siteName: "NextBites",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NextBites - Discover & Cook Delicious Recipes",
+    description:
+      "Browse handcrafted recipes, filter by cuisine, and cook with step-by-step instructions.",
+  },
 };
 
 export default function RootLayout({

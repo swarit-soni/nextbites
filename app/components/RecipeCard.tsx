@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import type { Recipe } from "../data/recipes";
 
 interface RecipeCardProps {
@@ -73,12 +74,12 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
         </div>
 
         <div className="mt-auto pt-5">
-          <button
-            type="button"
-            className="w-full rounded-xl bg-amber-500 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500/20 active:bg-amber-700"
+          <Link
+            href={`/recipes/${recipe.id}`}
+            className="block w-full rounded-xl bg-amber-500 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500/20 active:bg-amber-700"
           >
             View Recipe
-          </button>
+          </Link>
         </div>
       </div>
     </article>
