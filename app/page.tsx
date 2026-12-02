@@ -1,7 +1,9 @@
-import { recipes } from "./data/recipes";
-import { RecipeCard } from "./components/RecipeCard";
+import { getAllCuisines, recipes } from "./data/recipes";
+import { RecipeExplorer } from "./components/RecipeExplorer";
 
 export default function Home() {
+  const cuisines = getAllCuisines();
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Hero Header */}
@@ -17,13 +19,9 @@ export default function Home() {
         </p>
       </section>
 
-      {/* Responsive Recipe Grid */}
+      {/* Search, Filter & Recipe Grid */}
       <section>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6">
-          {recipes.map((recipe) => (
-            <RecipeCard key={recipe.id} recipe={recipe} />
-          ))}
-        </div>
+        <RecipeExplorer recipes={recipes} cuisines={cuisines} />
       </section>
     </div>
   );
