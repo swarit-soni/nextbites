@@ -1,9 +1,40 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getRecipeById, recipes } from "../../data/recipes";
 
 interface RecipeDetailPageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: RecipeDetailPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const recipe = getRecipeById(id);
+
+  if (!recipe) {
+    return {
+      title: "Recipe Not Found",
+    };
+  }
+
+  return {
+    title: recipe.title,
+    description: recipe.description,
+    openGraph: {
+      title: `${recipe.title} | NextBites`,
+      description: recipe.description,
+      images: [
+        {
+          url: recipe.imageUrl,
+          width: 800,
+          height: 500,
+          alt: recipe.title,
+        },
+      ],
+    },
+  };
 }
 
 export function generateStaticParams() {
